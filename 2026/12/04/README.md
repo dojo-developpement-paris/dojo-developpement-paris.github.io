@@ -22,8 +22,8 @@ Le **but** est d'**apprendre**, si possible en s'amusant ;
 Le but n'est **pas de finir**
 
 ## Sujets
-- mob - TDD - haskell - calcul du bonus auto
-- mob - TDD - Rust - fait les mouvements de sokoban quand ils sont possibles ; puzzle déjà défini
+- 4 - mob - TDD - haskell - calcul du bonus auto
+- 3 - mob - TDD - Rust - fait les mouvements de sokoban quand ils sont possibles ; puzzle déjà défini
 
 ## Modes de fonctionnement habituels
 - Mob: 👥3+ ; 1 typist + les autres naviguent
