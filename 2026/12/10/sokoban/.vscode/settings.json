@@ -1,0 +1,5 @@
+{
+    "nixEnvSelector.useFlakes": true,
+    "nixEnvSelector.nixFile": "${workspaceFolder}/flake.nix",
+    "editor.formatOnSave": true,
+}

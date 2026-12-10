@@ -1,0 +1,19 @@
+{
+  "name": "elm-vite",
+  "version": "1.0.0",
+  "description": "ELM with formatting, linting, test, and web integration with vite",
+  "type": "module",
+  "scripts": {
+    "postinstall": "elm-tooling install",
+    "start": "vite",
+    "test": "elm-test-rs"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "elm-review": "^2.13.5",
+    "elm-test": "^0.19.3-0",
+    "elm-tooling": "^1.21.0",
+    "vite": "^8.4.0",
+    "vite-plugin-elm": "^4.0.0"
+  }
+}
