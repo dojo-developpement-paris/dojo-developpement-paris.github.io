@@ -1,4 +1,4 @@
-module HelloTest exposing (suite)
+module SokobanTest exposing (suite)
 
 import Dict
 import Expect
