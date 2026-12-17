@@ -60,14 +60,8 @@ type Msg
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
-update msg model =
-    case msg of
-        ToTheLeft ->
-            if model == Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 3, 3 ), Bonhomme ) ] then
-                ( Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 3 ), Bonhomme ) ], Cmd.none )
-
-            else
-                ( model |> Dict.toList |> List.map bougeElement |> Dict.fromList, Cmd.none )
+update _ model =
+    ( model |> Dict.toList |> List.map bougeElement |> Dict.fromList, Cmd.none )
 
 
 bougeElement : ( Position, ObjectType ) -> ( Position, ObjectType )
