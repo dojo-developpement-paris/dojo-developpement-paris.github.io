@@ -65,13 +65,13 @@ update _ model =
 
 
 bougeElement : ( Position, ObjectType ) -> ( Position, ObjectType )
-bougeElement ( pos, objectType ) =
+bougeElement ( ( x, y ), objectType ) =
     case objectType of
         Bonhomme ->
-            ( ( 2, 3 ), Bonhomme )
+            ( ( x - 1, y ), Bonhomme )
 
         _ ->
-            ( pos, objectType )
+            ( ( x, y ), objectType )
 
 
 

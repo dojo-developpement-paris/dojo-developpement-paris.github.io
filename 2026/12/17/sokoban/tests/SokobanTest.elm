@@ -39,5 +39,10 @@ suite =
                     Expect.equal
                         (Tuple.first <| update ToTheLeft (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 3, 3 ), Bonhomme ) ]))
                         (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 3 ), Bonhomme ) ])
+            , test "bouge a gauche avec un mur encore" <|
+                \_ ->
+                    Expect.equal
+                        (Tuple.first <| update ToTheLeft (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 4, 3 ), Bonhomme ) ]))
+                        (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 3, 3 ), Bonhomme ) ])
             ]
         ]
