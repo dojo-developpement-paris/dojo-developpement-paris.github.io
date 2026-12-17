@@ -102,7 +102,7 @@ view model =
     in
     div
         []
-        [ Html.button [ Html.Events.onClick ToTheLeft ] [ Html.text "←" ], div [ style "position" "relative", style "font-family" "monospace" ] values ]
+        [ Html.button [ Html.Events.onClick ToTheLeft ] [ Html.text "←" ], Html.button [ Html.Events.onClick ToTheRight ] [ Html.text "→" ], div [ style "position" "relative", style "font-family" "monospace" ] values ]
 
 
 drawElement : Position -> ObjectType -> Html Msg
