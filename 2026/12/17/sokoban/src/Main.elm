@@ -62,15 +62,15 @@ type Msg
 
 update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
-    if model == Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 0 ), Bonhomme ) ] then
+    let
+        applique : Dict Position ObjectType
+        applique =
+            model |> Dict.toList |> List.map (bougeElement msg) |> Dict.fromList
+    in
+    if Dict.size model /= Dict.size applique then
         ( Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 0 ), Bonhomme ) ], Cmd.none )
 
     else
-        let
-            applique : Dict Position ObjectType
-            applique =
-                model |> Dict.toList |> List.map (bougeElement msg) |> Dict.fromList
-        in
         ( applique, Cmd.none )
 
 
