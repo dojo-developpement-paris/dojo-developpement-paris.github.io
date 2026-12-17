@@ -2,7 +2,6 @@ module HelloTest exposing (suite)
 
 import Dict
 import Expect
-import Hello exposing (hello)
 import Main exposing (Msg(..), ObjectType(..), convertToString, update)
 import Test exposing (Test, describe, test)
 

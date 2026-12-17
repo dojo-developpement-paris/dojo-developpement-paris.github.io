@@ -1,11 +1,10 @@
-module Main exposing (..)
+module Main exposing (Model, Msg(..), ObjectType(..), Position, convertToString, main, update)
 
 import Browser
 import Dict exposing (Dict)
-import Hello exposing (MaybeName, hello)
-import Html exposing (Html, div, input, object, text)
-import Html.Attributes exposing (autofocus, placeholder, style, value)
-import Html.Events exposing (onInput)
+import Html exposing (Html, div)
+import Html.Attributes exposing (style)
+import Html.Events
 
 
 
@@ -95,13 +94,14 @@ subscriptions _ =
 view : Model -> Html Msg
 view model =
     let
+        values : List (Html Msg)
         values =
             Dict.map drawElement model
                 |> Dict.values
     in
     div
         []
-        (Html.button [ Html.Events.onClick ToTheLeft ] [ Html.text "←" ] :: [ div [ style "position" "relative", style "font-family" "monospace" ] values ])
+        [ Html.button [ Html.Events.onClick ToTheLeft ] [ Html.text "←" ], div [ style "position" "relative", style "font-family" "monospace" ] values ]
 
 
 drawElement : Position -> ObjectType -> Html Msg
