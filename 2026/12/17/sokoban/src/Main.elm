@@ -70,17 +70,12 @@ update msg model =
                 ( model |> Dict.toList |> List.map bougeElement |> Dict.fromList, Cmd.none )
 
             else
-                ( bougeBonhomme, Cmd.none )
+                ( Dict.fromList [ ( ( 2, 3 ), Bonhomme ) ], Cmd.none )
 
 
 bougeElement : ( Position, ObjectType ) -> ( Position, ObjectType )
 bougeElement =
     identity
-
-
-bougeBonhomme : Model
-bougeBonhomme =
-    Dict.fromList [ ( ( 2, 3 ), Bonhomme ) ]
 
 
 
