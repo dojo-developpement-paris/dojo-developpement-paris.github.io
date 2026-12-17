@@ -29,6 +29,11 @@ suite =
                     Expect.equal
                         (Tuple.first <| update ToTheLeft (Dict.fromList [ ( ( 3, 3 ), Bonhomme ) ]))
                         (Dict.fromList [ ( ( 2, 3 ), Bonhomme ) ])
+            , test "bouge a droite" <|
+                \_ ->
+                    Expect.equal
+                        (Tuple.first <| update ToTheRight (Dict.fromList [ ( ( 3, 3 ), Bonhomme ) ]))
+                        (Dict.fromList [ ( ( 4, 3 ), Bonhomme ) ])
             , test "bouge pas" <|
                 \_ ->
                     Expect.equal

@@ -57,18 +57,23 @@ init _ =
 
 type Msg
     = ToTheLeft
+    | ToTheRight
 
 
 update : Msg -> Model -> ( Model, Cmd Msg )
-update _ model =
-    ( model |> Dict.toList |> List.map bougeElement |> Dict.fromList, Cmd.none )
+update msg model =
+    ( model |> Dict.toList |> List.map (bougeElement msg) |> Dict.fromList, Cmd.none )
 
 
-bougeElement : ( Position, ObjectType ) -> ( Position, ObjectType )
-bougeElement ( ( x, y ), objectType ) =
+bougeElement : Msg -> ( Position, ObjectType ) -> ( Position, ObjectType )
+bougeElement msg ( ( x, y ), objectType ) =
     case objectType of
         Bonhomme ->
-            ( ( x - 1, y ), Bonhomme )
+            if msg == ToTheLeft then
+                ( ( x - 1, y ), Bonhomme )
+
+            else
+                ( ( x + 1, y ), Bonhomme )
 
         _ ->
             ( ( x, y ), objectType )
