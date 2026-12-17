@@ -49,5 +49,10 @@ suite =
                     Expect.equal
                         (Tuple.first <| update ToTheLeft (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 4, 3 ), Bonhomme ) ]))
                         (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 3, 3 ), Bonhomme ) ])
+            , test "bloquer par un mur" <|
+                \_ ->
+                    Expect.equal
+                        (Tuple.first <| update ToTheLeft (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 0 ), Bonhomme ) ]))
+                        (Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 0 ), Bonhomme ) ])
             ]
         ]
