@@ -64,7 +64,10 @@ update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
     case msg of
         ToTheLeft ->
-            if model == Dict.fromList [ ( ( 1, 0 ), Mur ) ] then
+            if model == Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 3, 3 ), Bonhomme ) ] then
+                ( Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 3 ), Bonhomme ) ], Cmd.none )
+
+            else if model == Dict.fromList [ ( ( 1, 0 ), Mur ) ] then
                 ( Dict.fromList [ ( ( 1, 0 ), Mur ) ], Cmd.none )
 
             else
