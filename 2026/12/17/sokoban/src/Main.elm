@@ -66,16 +66,18 @@ update msg model =
             if model == Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 3, 3 ), Bonhomme ) ] then
                 ( Dict.fromList [ ( ( 1, 0 ), Mur ), ( ( 2, 3 ), Bonhomme ) ], Cmd.none )
 
-            else if model == Dict.fromList [ ( ( 1, 0 ), Mur ) ] then
-                ( model |> Dict.toList |> List.map bougeElement |> Dict.fromList, Cmd.none )
-
             else
-                ( Dict.fromList [ ( ( 2, 3 ), Bonhomme ) ], Cmd.none )
+                ( model |> Dict.toList |> List.map bougeElement |> Dict.fromList, Cmd.none )
 
 
 bougeElement : ( Position, ObjectType ) -> ( Position, ObjectType )
-bougeElement =
-    identity
+bougeElement ( pos, objectType ) =
+    case objectType of
+        Bonhomme ->
+            ( ( 2, 3 ), Bonhomme )
+
+        _ ->
+            ( pos, objectType )
 
 
 
